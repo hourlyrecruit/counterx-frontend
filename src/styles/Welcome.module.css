@@ -1,0 +1,511 @@
+/* ─────────────────────────────────────────────
+   Pet Pooja · Welcome.module.css
+   CSS Modules Format
+   Background Slideshow (zoom-in) + Deep Green Color Scheme
+   ───────────────────────────────────────────── */
+
+/* ─── Page Shell ─── */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-xl) var(--space-lg);
+  font-family: 'Playfair Display', 'Georgia', serif;
+}
+
+/* ─── Background Slideshow Images ─── */
+/* Usage: add .slide1, .slide2, .slide3 ... as <div> elements inside .page */
+/* Each should be: position absolute, full cover, z-index 0               */
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+  opacity: 0;
+  transform: scale(1);
+  transition: opacity 1.2s ease-in-out;
+  animation: none;
+}
+
+/* Active slide: fade in + Ken Burns zoom */
+/* .slide.active {
+  opacity: 1;
+  animation: kenBurns 5s ease-in-out forwards;
+} */
+
+/* Previous slide: fade out */
+/* .slide.prev {
+  opacity: 0;
+  animation: kenBurnsOut 1.4s ease-in-out forwards;
+} */
+
+/* @keyframes kenBurns {
+  0%   { transform: scale(1);    opacity: 1; }
+  100% { transform: scale(1.18); opacity: 1; }
+}
+
+@keyframes kenBurnsOut {
+  0%   { transform: scale(1.18); opacity: 1; }
+  100% { transform: scale(1.25); opacity: 0; }
+} */
+.slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  z-index: 0;
+
+  transform: scale(1);
+  transition: opacity 1.2s ease-in-out;
+}
+
+.active {
+  opacity: 1;
+  animation: zoomIn 5s linear forwards;
+}
+
+@keyframes zoomIn {
+  0% {
+    transform: scale(1);
+  }
+
+  100% {
+    transform: scale(1.18);
+  }
+}
+/* ─── If using a <video> fallback ─── */
+.page video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  filter: brightness(0.7) saturate(1.2);
+}
+
+/* ─── Deep Green + Dark Overlay for text legibility ─── */
+.page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* background: linear-gradient(
+    150deg,
+     rgba(168, 217, 107, 0.55) 0%,
+    rgba(115, 182, 46, 0.65) 45%,
+    rgba(78, 133, 32, 0.75) 100% */
+     background: rgba(0,0,0,0.35);
+       z-index: 1;
+/*   
+  z-index: 1; */
+}
+
+/* ─── Animated glass blobs ─── */
+.blob1,
+.blob2,
+.blob3 {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.22;
+  animation: blobFloat 10s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.blob1 {
+  width: 460px;
+  height: 460px;
+  /* background: radial-gradient(circle, #1D9E75, transparent); */
+  background: radial-gradient(circle, #A8D96B, transparent);
+  top: -140px;
+  right: -100px;
+  animation-delay: 0s;
+}
+
+.blob2 {
+  width: 340px;
+  height: 340px;
+  /* background: radial-gradient(circle, #0F6E56, transparent); */
+  background: radial-gradient(circle, #73B62E, transparent);
+  bottom: -100px;
+  left: -80px;
+  animation-delay: 3s;
+}
+
+.blob3 {
+  width: 280px;
+  height: 280px;
+  /* background: radial-gradient(circle, #5DCAA5, transparent); */
+  background: radial-gradient(circle, #DDE6AF, transparent);
+  top: 38%;
+  left: 28%;
+  opacity: 0.1;
+  animation-delay: 6s;
+}
+
+@keyframes blobFloat {
+  0%,  100% { transform: translate(0, 0) scale(1); }
+  33%        { transform: translate(22px, -22px) scale(1.06); }
+  66%        { transform: translate(-16px, 16px) scale(0.94); }
+}
+
+/* ─── Content Wrapper ─── */
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+  max-width: 580px;
+  width: 100%;
+}
+
+/* ─── Logo ─── */
+.logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1.6rem;
+}
+
+.logoImage {
+  width: 260px;
+  max-width: 88%;
+  height: auto;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 16px 32px rgba(0, 0, 0, 0.4))
+    drop-shadow(0 4px 10px rgba(29, 158, 117, 0.3));
+  animation: logoFloat 4.5s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+  0%,  100% { transform: translateY(0px); }
+  50%        { transform: translateY(-10px); }
+}
+
+/* ─── Hero Text ─── */
+.headline {
+  font-family: 'Playfair Display', 'Georgia', serif;
+  font-size: 2.85rem;
+  font-weight: 1300;
+  /* color: #fff; */
+   color: #ffffff;
+  line-height: 1.12;
+  margin-bottom: var(--space-md);
+  letter-spacing: -0.02em;
+  font-style: normal;
+  text-shadow:
+    /* 0 3px 0 rgba(4, 52, 44, 0.6),
+    0 4px 28px rgba(0, 0, 0, 0.45); */
+    0 3px 8px rgba(0,0,0,0.8),
+    0 0 25px rgba(0,0,0,0.6);
+}
+
+.highlight {
+  /* background: linear-gradient(90deg, #5DCAA5, #9FE1CB); */
+  /* .highlight {
+  background: linear-gradient(
+    90deg,
+    #A8D96B,
+    #DDE6AF
+  );
+}
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent; */
+
+  .highlight {
+  color: #ffffff;
+  background: none;
+  -webkit-text-fill-color: #ffffff;
+  font-weight: 900;
+  text-shadow:
+    0 3px 8px rgba(0,0,0,0.8),
+    0 0 25px rgba(0,0,0,0.6);
+}
+  background-clip: text;
+  font-style: italic;
+  font-weight: 900;
+}
+
+.sub {
+  font-family: 'Playfair Display', 'Georgia', serif;
+  font-size: 1.05rem;
+  font-weight: 900;
+  /* color: rgba(255, 255, 255, 0.88); */
+  color: #ffffff;
+  line-height: 1.65;
+  margin-bottom: var(--space-xl);
+  font-style: italic;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+}
+
+/* ─── Order Type Buttons ─── */
+.actions {
+  display: flex;
+  gap: var(--space-md);
+  width: 100%;
+  margin-bottom: var(--space-lg);
+}
+
+.orderBtn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 1.4rem 1.6rem;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  font-family: 'Playfair Display', 'Georgia', serif;
+  text-align: left;
+  min-width: 0;
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    background var(--transition),
+    border-color var(--transition);
+
+  /* Glass base */
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    0 6px 28px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.orderBtn:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 14px 44px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.orderBtn:active {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+}
+
+/* Dine In — teal-green glass */
+/* .dineIn {
+  background: rgba(15, 110, 86, 0.38);
+  border-color: rgba(29, 158, 117, 0.55);
+  color: #fff;
+} */
+.dineIn:hover {
+  background: rgba(115, 182, 46, 0.5);
+  border-color: rgba(221, 230, 175, 0.9);
+  color: #fff;
+}
+.dineIn:hover {
+  background: rgba(78, 133, 32, 0.55);
+  border-color: rgba(93, 202, 165, 0.75);
+}
+
+/* Take Away — deep forest green glass */
+/* .takeAway {
+  background: rgba(4, 52, 44, 0.42);
+  border-color: rgba(93, 202, 165, 0.45);
+  color: #fff;
+} */
+.takeAway {
+  background:  rgba(78, 133, 32, 0.55);
+  border-color: rgba(221, 230, 175, 0.9);
+  color: #fff;
+}
+/* .takeAway:hover {
+  background: rgba(4, 52, 44, 0.58);
+  border-color: rgba(159, 225, 203, 0.72);
+} */
+.takeAway:hover {
+  background: rgba(78, 133, 32, 0.55);
+  border-color: rgba(93, 202, 165, 0.75);
+}
+/* Button internals */
+.btnIcon {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.55rem;
+  transition: background var(--transition-fast);
+}
+
+.orderBtn:hover .btnIcon {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.btnLabel {
+  font-family: 'Playfair Display', 'Georgia', serif;
+  font-size: 1.15rem;
+  font-weight: 900;
+  line-height: 1.2;
+  font-style: normal;
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
+}
+
+.btnSub {
+  font-family: 'Playfair Display', 'Georgia', serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  opacity: 0.72;
+  margin-top: 4px;
+  font-style: italic;
+}
+
+/* ─── Login Actions ─── */
+.loginActions {
+  display: flex;
+  gap: var(--space-md);
+  width: 100%;
+  margin-top: var(--space-lg);
+}
+
+.staffLogin,
+.adminLogin {
+  flex: 1;
+  padding: 1rem 1.4rem;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #fff;
+  font-family: 'Playfair Display', 'Georgia', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  font-style: italic;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  transition:
+    background var(--transition),
+    box-shadow var(--transition),
+    transform var(--transition);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.18);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+}
+
+.staffLogin:hover,
+.adminLogin:hover {
+  /* background: rgba(15, 110, 86, 0.32);
+  border-color: rgba(93, 202, 165, 0.6); */
+background: rgba(115, 182, 46, 0.35);
+border-color: rgba(168, 217, 107, 0.8);
+
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.22);
+}
+
+.staffLogin:active,
+.adminLogin:active {
+  transform: translateY(0);
+}
+
+/* ─── Footer ─── */
+.footer {
+  position: absolute;
+  bottom: var(--space-lg);
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.42);
+  z-index: 10;
+  font-style: italic;
+  letter-spacing: 0.03em;
+  font-family: 'Playfair Display', 'Georgia', serif;
+  font-weight: 500;
+}
+
+.footer strong {
+  /* color: #5DCAA5; */
+    color: #A8D96B;
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* ─── Slideshow Dots (optional indicator) ─── */
+.slideDots {
+  display: flex;
+  gap: 8px;
+  position: absolute;
+  bottom: calc(var(--space-lg) + 2rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+.slideDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.slideDot.activeDot {
+  /* background: #5DCAA5; */
+   background: #A8D96B;
+  transform: scale(1.35);
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 480px) {
+  .headline {
+    font-size: 2.1rem;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .loginActions {
+    flex-direction: column;
+  }
+
+  .logoImage {
+    width: 210px;
+  }
+
+  .content {
+    max-width: 100%;
+  }
+}
+.btnLabel {
+  color: #ffffff;
+  font-weight: 900;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.7);
+}
+
+.btnSub {
+  color: rgba(255,255,255,0.95);
+  text-shadow: 0 2px 6px rgba(0,0,0,0.7);
+}
+.staffLogin,
+.adminLogin {
+  color: #ffffff;
+  font-weight: 800;
+  text-shadow:
+    0 2px 6px rgba(0,0,0,0.8);
+}
