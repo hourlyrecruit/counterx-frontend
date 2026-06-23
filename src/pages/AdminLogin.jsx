@@ -5,7 +5,7 @@ import styles from '../styles/AdminLogin.module.css';
 
 const AdminLogin = () => {
   const navigate = useNavigate();
-  const [form, setForm] = useState({ email: null, password: null });
+  const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -67,7 +67,7 @@ const AdminLogin = () => {
           value={form.password}
           required
           disabled={loading}
-          onChange={e => setForm(p => ({ ...p, password: e.              target.value }))}
+          onChange={e => setForm(p => ({ ...p, password: e.target.value }))}
         />
 
         <button type="submit" disabled={loading} >
